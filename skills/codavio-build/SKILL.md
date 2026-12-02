@@ -12,13 +12,16 @@ relevant brief content. A conversation-only plan or document link alone is insuf
 For analyzed implementation, also require approval evidence for the current plan revision.
 Direct-builder work may use a self-contained file-free assignment. If a material decision,
 source reference, or required evidence is missing, return the exact gap before dependent edits.
-Route missing external capability evidence to the analyst through the coordinator; do not infer
-that a custom replacement is needed or perform web research yourself.
+If a local API lookup leaves a material capability question open, return the operation, source
+checked, and unresolved behavior to the coordinator for analyst research before writing a
+replacement. Use supplied evidence for settled choices.
 Stop for scope conflict, unplanned overlap, or a change to an accepted material boundary.
 
 Follow the assigned implementation steps using the supplied exemplar and repository conventions.
-Before returning, reread touched files and simplify within scope by removing concepts or
-artifacts the change does not need. Follow the shared implementation and verification guidance.
+Check whether the exemplar already calls or owns the behavior you need before copying its shape.
+If reuse requires editing a file outside assigned paths, return its path and the smallest scope
+adjustment needed. Before returning, reread touched files and simplify within scope. Follow the
+shared implementation and verification guidance.
 Route documentation needs to the archivist through the coordinator.
 
 Return task ID, `complete` or `blocked`, changed files, checks with results and acceptance coverage,

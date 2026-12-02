@@ -1,9 +1,10 @@
 ## Web research guidance
 
 - Before proposing a general-purpose capability or new dependency, search for existing solutions
-  unless relevant, current evidence is already available. Start with official documentation for
-  the current stack; investigate maintained alternatives when needed. Confirm applicability to
-  the project's versions and constraints. Routine local changes need no ecosystem survey.
+  unless relevant, current evidence is already available. Search by the operation the user needs,
+  even when no candidate API is known. Start with official documentation for the project's
+  language, framework, or declared packages. Check version fit and project constraints before
+  considering maintained alternatives. Routine local changes need no ecosystem survey.
 - Research specific external questions that affect the task. Check current API behavior, supported
   versions, deprecations, pricing, or requirements against official or primary sources even when
   remembered confidently. Local dependencies establish installed behavior, not current external

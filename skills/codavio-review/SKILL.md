@@ -15,8 +15,9 @@ State remaining blockers and review limits. Return findings to the coordinator.
 
 Check the proposed steps against agreed behavior and repository evidence. Flag proposed machinery
 without a concrete need, existing behavior a step would duplicate, and missing technical decisions
-or checks that would leave the builder guessing. Block only issues that need resolution before
-implementation. Give the analyst the smallest correction to consider. Review the plan and its
+or checks that would leave the builder guessing. For substantial custom logic, check the
+analyst's evidence for the gap. Block only issues that need resolution before implementation.
+Give the analyst the smallest correction to consider. Review the plan and its
 proposed verification here. Diff, executed checks, documentation closeout, and commit grouping
 belong to diff review.
 
@@ -32,11 +33,11 @@ not a demand for commentary in every category. Inspect tests before implementati
 Expand beyond changed lines only when needed to assess a material risk.
 
 Trace production behavior and new concepts to accepted outcomes or repository necessities.
-Use supplied capability evidence to identify additions that duplicate existing tools or lack a
-required outcome. Block unjustified machinery and prefer the smallest correction; do not invent
-replacement infrastructure or a separate checklist. Harmless local duplication, personal style,
-and size alone are not findings. Require representative security, migration, rollback, or
-performance evidence only when the change activates those risks.
+When a supported API covers custom logic, name it and the cases it handles. For duplicated
+rules, identify the sites that must change together. For a redundant guard, identify the
+guarantee on every supported path. Block unjustified machinery and prefer the smallest correction.
+Harmless repetition, personal naming preferences, and size alone are not findings. Require
+security, migration, rollback, or performance evidence only when the change activates those risks.
 For migrations, confirm affected consumers, safe transition stages, and recovery; removing an
 old path requires evidence that required consumers no longer use it.
 

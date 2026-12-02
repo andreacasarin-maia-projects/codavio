@@ -26,9 +26,10 @@ choice that needs approval. Include only applicable subsections:
   status. Identify durable decisions needing ADRs and affected human-facing documentation;
   request archivist evidence when prior rationale is missing. Do not author ADRs.
 - `### Minimum change`: summarize the current behavior, the target flow, and the smallest
-  set of changes that connects them. Name the exemplar, existing capabilities to reuse, and
-  explicit non-goals. Apply shared code-quality guidance to each proposed addition. Name the
-  requirement or concrete risk it addresses, what existing code covers, and the gap that remains.
+  set of changes that connects them. Name the exemplar and explicit non-goals. Before splitting
+  work into tasks, identify which parts the stack already handles. For a consequential reuse or
+  custom-code decision, cite the API and supporting docs or local source and name the requirement
+  it covers or misses. Carry that reference into each task that depends on the decision.
   Keep preferences conditional when satisfying them would require extra machinery.
 - `### Tasks`: one bounded task unless multiple vertical tasks improve ownership or dependency
   order. For each task, state the goal, exact owned paths, dependencies, and referenced decisions
@@ -36,7 +37,8 @@ choice that needs approval. Include only applicable subsections:
   to reuse, add, change, or remove, the intended behavior at each affected boundary, and how
   changes fit together. Specify affected contracts, state changes, side effects, failure behavior,
   and compatibility with existing callers or data. Leave routine coding details to the builder.
-  Tests stay with their behavior.
+  Include the shared owner in owned paths when the rule itself needs to change. Tests stay
+  with their behavior.
 - `### Verification`: map each acceptance scenario and relevant failure or regression case to a
   concrete check and expected result. Name existing test locations, commands where known,
   prerequisites, and required integration coverage. Stop planning checks when they cover the outcome.

@@ -155,8 +155,9 @@ OpenCode model catalogs may require an update before running these definitions.
 - An explicit, unambiguous request serves as approval for its stated behavior. Delivery based on
   an analyst plan requires explicit approval of the current plan before implementation.
 - The user owns material architecture, API, schema, security, infrastructure, migration, and destructive decisions.
-- Planning, implementation, and review prefer existing native capabilities and tools; custom logic
-  needs an evidenced gap. Research roles check existing solutions before proposing general-purpose
+- Prefer the project's language idioms, standard library, platform APIs, and declared packages.
+  In planned work, the analyst puts the relevant API and evidence in the tasks that rely on them.
+  Custom logic needs an evidenced gap. Research roles check existing solutions before proposing general-purpose
   capabilities or dependencies, and verify changing external facts against current primary sources.
   Research stops when the decision has sufficient evidence; see [web guidance](workflow/guidance/web-use.md).
 - After required approvals, routine high-confidence in-scope work proceeds without progress confirmation and interrupts only for material decisions, conflicts, worker failure, unexpected required-check failure, or mandatory gates.
