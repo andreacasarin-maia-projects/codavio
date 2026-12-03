@@ -1,0 +1,48 @@
+{
+  "description": "Parcellet V3 artifact replay (no model calls)",
+  "prompts": [
+    "Replay recorded evidence"
+  ],
+  "providers": [
+    {
+      "id": "file://./replay.mjs",
+      "label": "codavio",
+      "config": {
+        "arm": "codavio",
+        "captureDir": "./captures"
+      }
+    },
+    {
+      "id": "file://./replay.mjs",
+      "label": "direct",
+      "config": {
+        "arm": "direct",
+        "captureDir": "./captures"
+      }
+    }
+  ],
+  "tests": [
+    {
+      "vars": {
+        "variant": "approved"
+      },
+      "assert": [
+        {
+          "type": "javascript",
+          "value": "(() => { const result = JSON.parse(output); return {pass: result.eligible, score: result.total === null ? 0 : result.total / 100, reason: result.errors.length ? result.errors.join('; ') : (result.eligible ? 'eligible' : 'functional, mandatory outcome, or hard gate failed')}; })()"
+        }
+      ]
+    },
+    {
+      "vars": {
+        "variant": "withheld"
+      },
+      "assert": [
+        {
+          "type": "javascript",
+          "value": "(() => { const result = JSON.parse(output); return {pass: result.eligible, score: result.total === null ? 0 : result.total / 100, reason: result.errors.length ? result.errors.join('; ') : (result.eligible ? 'eligible' : 'functional, mandatory outcome, or hard gate failed')}; })()"
+        }
+      ]
+    }
+  ]
+}

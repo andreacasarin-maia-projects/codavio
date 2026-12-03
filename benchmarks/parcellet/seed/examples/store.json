@@ -1,0 +1,1 @@
+{"version":1,"depot":"N","parcels":[{"id":"P1","labels":["Red","fragile"],"weight":8},{"id":"P2","labels":["A","B","C"],"memo":"keep"},{"id":"P3","route":{"bay":2}},{"id":"P4","labels":[],"extra":[7]}]}

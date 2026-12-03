@@ -25,7 +25,8 @@ This project builds a stable, testable, and repeatable AI development workflow t
 
 ## Verification
 
-- Run the complete repository check with `npm run check`, `git diff --check`, and focused stale-claim inspection. Tooling uses Node built-ins; Promptfoo evals are intentionally out of scope for this repository.
+- Run the complete repository check with `npm run check`, `git diff --check`, and focused stale-claim inspection. Product tooling uses Node built-ins.
+- The versioned Parcellet benchmark in `benchmarks/parcellet/` is opt-in. Keep Promptfoo dependencies in its own package and generated runs, local sign-in state, and reports out of Git. Standard verification runs no Promptfoo evaluations.
 - For installer changes, set `XDG_CONFIG_HOME` to a disposable directory and verify every installed definition resolves under the generated `build/` tree.
 
 ## Installer Gotchas

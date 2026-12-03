@@ -18,6 +18,9 @@ permission rules generated for its own runtime.
 
 Repository tooling and installation require Node.js 22.6 or newer.
 
+The [Parcellet benchmark](benchmarks/parcellet/README.md) runs an opt-in comparison of the
+current Codavio workflow against direct Codex using Promptfoo.
+
 ## Why Codavio
 
 - **One request, one visible path.** The coordinator makes the route and approval gates

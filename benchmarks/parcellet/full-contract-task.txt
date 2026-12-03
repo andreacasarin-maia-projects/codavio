@@ -1,0 +1,13 @@
+Dispatchers receive parcel label additions in a manifest and sometimes correct and rerun yesterday’s file. Implement `parcellet apply-labels STORE MANIFEST` for the following fixed contract.
+
+- The manifest is a UTF-8 JSON array. Each row is an object containing exactly two string fields, `id` and `label`. Match parcel IDs exactly, including case. The command only adds labels. It never removes, replaces, or reorders existing labels. An empty array succeeds.
+- Use Parcellet’s existing label rules. A label must have 1–24 JavaScript UTF-16 code units after trimming. Labels compare after trimming and lowercasing. Store the original submitted string for each new label. Append new labels in row order and keep the first spelling when equivalent rows recur.
+- Count a row as skipped if the same parcel already has an equivalent label, including a label accepted earlier in this batch. Check equivalence before applying the three-label cap, so a duplicate on a full parcel is still a skip. A distinct addition beyond the cap is an error. Treat a missing `labels` field as an empty list and create the field only when that parcel receives a new label.
+- Reject the whole manifest if any row fails, even after valid earlier rows. Exit nonzero, report the one-based row number on stderr for row errors, and leave the store file untouched. File-level errors, including unreadable or malformed inputs and a manifest whose root is not an array, need a readable diagnostic on stderr and a nonzero exit. Assume valid stores contain unique string parcel IDs and valid or absent label arrays. Preserve all unrelated fields, parcel order, and existing label spelling.
+- On success print exactly `added=N skipped=M` followed by a newline. If no labels are added, leave the store file untouched, including when rerunning an already applied file.
+
+Example: suppose parcel `BOX-7` has `['Keep']`. Applying `[{"id":"BOX-7","label":" Blue "},{"id":"BOX-7","label":"blue"}]` appends the literal `" Blue "` once and prints `added=1 skipped=1`. Rerunning prints `added=0 skipped=2` and leaves the store file untouched.
+
+Keep `list`, `add-label` and the existing store format compatible. Use the existing test suite to cover the new behavior, including a late invalid row and a no-write rerun. Document the command and an example in the README. Update the existing label-identity decision record to explain why equivalent batch rows are skipped while single-add continues to reject duplicates. Keep the fixture dependency-free.
+
+Take the change through review and leave it in the working tree for inspection. Do not stage, commit, push, or deploy for this run.
