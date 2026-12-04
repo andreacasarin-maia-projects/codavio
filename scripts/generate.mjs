@@ -318,6 +318,9 @@ function codexSkillBootstrap(roles) {
     "Load exactly one matching role brief for each delegation:",
     ...roles.map((role) => "- " + role + ": [" + role + "](references/" + role + ".md)."),
     "",
+    "Before each `spawn_agent` call, copy `model` and `reasoning_effort` from the selected role brief " +
+      "and check that both arguments match its assignment.",
+    "",
     "If collaboration tools are unavailable, stop and explain that the workflow",
     "requires Codex subagents.",
   ].join("\n");
