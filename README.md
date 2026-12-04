@@ -127,6 +127,12 @@ Registration and cleanup are model-followed lifecycle steps; failures must be re
 The recovery integration uses the `codavio-recovery` name: OpenCode's plugin ID and entrypoint, Pi's extension
 filename, and Codex's hook files. Pi and Codex use `Codavio-recovery` as their display/status label.
 
+Each harness waits through its native worker tools. Codex uses a 60-second mailbox wait for routine
+work and can wait up to ten minutes at a time for prolonged work when the host permits it. Pi uses
+foreground results, completion notifications, or `subagent_wait` when the current turn must finish.
+OpenCode uses foreground results when available and resumes background work from its child-session
+notifications. The workflow stays active while a worker is pending.
+
 Role model routing (OpenCode pins all roles; Pi and Codex pin subagents):
 
 | Role | Model | Reasoning |

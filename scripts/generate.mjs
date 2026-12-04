@@ -253,6 +253,30 @@ function openCodeCommand() {
   ].join("\n");
 }
 
+function openCodeWaitInstructions() {
+  return [
+    "## Waiting for workers", "",
+    "Use the native `subagent` tool. If the tool offers foreground execution, use it when the " +
+      "next step needs the result and use background execution for independent work.",
+    "When the tool returns a running child session, keep its `sessionID`. If no independent work " +
+      "remains, yield the turn and resume from OpenCode's native notification for that child. " +
+      "Keep the workflow active while waiting. Avoid status polling and shell sleeps.",
+  ].join("\n");
+}
+
+function piWaitInstructions() {
+  return [
+    "## Waiting for workers", "",
+    "Use foreground `subagent` delegation when the next step needs its result. For independent " +
+      "work, use `async: true` and retain each returned run ID.",
+    "When the turn can yield, let Pi's native completion or attention notification wake it. " +
+      "If the current turn must finish the workflow, use `subagent_wait` with the pending run ID " +
+      "for one worker, or wait for the next update when all active runs belong to this assignment group. " +
+      "After replying to a detached foreground worker, wait on its existing run ID. Avoid shell " +
+      "sleeps, status polling, and launching a replacement for a run that is still active.",
+  ].join("\n");
+}
+
 function piPrompt(roles) {
   return [
     "Analyze this request:", "", "$ARGUMENTS", "",
@@ -262,7 +286,7 @@ function piPrompt(roles) {
     "Do not delegate to any other role or allow nested delegation.",
     "For delegated command work, specify the narrowest direct repository command required.",
     "Keep compact state at " + CODE + ".ai/work/<work-id>.md" + CODE + " in the active worktree.",
-    "", nativeRecoveryInstructions(), "", orchestratorBody(),
+    "", nativeRecoveryInstructions(), "", piWaitInstructions(), "", orchestratorBody(),
   ].join("\n");
 }
 
@@ -321,6 +345,17 @@ function codexSkillBootstrap(roles) {
     "Before each `spawn_agent` call, copy `model` and `reasoning_effort` from the selected role brief " +
       "and check that both arguments match its assignment.",
     "",
+    "## Waiting for workers", "",
+    "When the next action depends on a pending worker, use `wait_agent` with `timeout_ms: 60000` " +
+      "for routine work. For a worker doing prolonged work, use up to `timeout_ms: 600000` when " +
+      "the host allows longer blocking waits. Honor any shorter host limit or task deadline. " +
+      "The native wait returns early on mailbox activity or user steering. Avoid short polling, " +
+      "shell sleeps, and status checks while waiting for an update.",
+    "Process worker messages or final results using the existing delivery procedure. Continue waiting " +
+      "if other required workers are still pending. On timeout, check agent status once to reconcile " +
+      "the pending work. If it is still active and within its deadline, wait again. A timeout does " +
+      "not establish completion or authorize redispatch.",
+    "",
     "If collaboration tools are unavailable, stop and explain that the workflow",
     "requires Codex subagents.",
   ].join("\n");
@@ -373,7 +408,8 @@ function outputs() {
       generatedFrom(openCodeFrontmatter(role), roleBody(role, "opencode")));
   }
   add(result, "build/opencode/agents/orchestrator.md",
-    generatedFrom(openCodeFrontmatter("orchestrator"), nativeRecoveryInstructions() + "\n\n" + orchestratorBody()));
+    generatedFrom(openCodeFrontmatter("orchestrator"),
+      [nativeRecoveryInstructions(), openCodeWaitInstructions(), orchestratorBody()].join("\n\n")));
   copyTree(result, "adapters/opencode/plugins", "build/opencode/plugins");
   add(result, "build/opencode/plugins/codavio/recovery.json", recoveryDefinition());
   add(result, "build/opencode/commands/" + MANIFEST.command + ".md",
@@ -402,7 +438,8 @@ function outputs() {
   }
   const piOrchestrate = skillParts(skillFor("orchestrator"));
   add(result, "build/pi/skills/codavio-orchestrate/SKILL.md",
-    generatedFrom(piOrchestrate.frontmatter, nativeRecoveryInstructions() + "\n\n" + piOrchestrate.body));
+    generatedFrom(piOrchestrate.frontmatter,
+      [nativeRecoveryInstructions(), piWaitInstructions(), piOrchestrate.body].join("\n\n")));
 
   add(result, "build/codex/AGENTS.md", read("templates/AGENTS.global.md") + "\n");
   for (const relative of [

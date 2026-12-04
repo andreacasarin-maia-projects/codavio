@@ -518,6 +518,8 @@ contains(generated("opencode/agents/orchestrator.md"), [
   "mode: primary", "\"designer\": allow",
   "`codavio-orchestrate`", "every subsequent user turn",
   '"codavio-orchestrate": allow',
+  "## Waiting for workers", "native `subagent` tool", "keep its `sessionID`",
+  "resume from OpenCode's native notification",
 ]);
 for (const role of ROLES) {
   contains(generated("opencode/agents/orchestrator.md"), ['"' + role + '": allow']);
@@ -599,6 +601,12 @@ contains(generated("pi/pi/prompts/codavio.md"), [
   "Invoke only these `pi-subagents` roles:", ROLES.join(", "),
   ...ROLES,
 ]);
+for (const coordinator of ["pi/pi/prompts/codavio.md", "pi/skills/codavio-orchestrate/SKILL.md"]) {
+  contains(generated(coordinator), [
+    "## Waiting for workers", "foreground `subagent` delegation", "`async: true`",
+    "native completion or attention notification", "`subagent_wait` with the pending run ID",
+  ]);
+}
 for (const coordinator of [
   "skills/codavio-orchestrate/references/work-state.md",
   generated("opencode/skills/codavio-orchestrate/references/work-state.md"),
@@ -637,6 +645,11 @@ contains(codexSkillPath, [
 ]);
 const codexSkillText = read(codexSkillPath);
 contains(codexSkillPath, ["Use Codex collaboration agents", "Spawn"]);
+contains(codexSkillPath, [
+  "## Waiting for workers", "`wait_agent` with `timeout_ms: 60000`", "mailbox activity or user steering",
+  "`timeout_ms: 600000`", "Honor any shorter host limit or task deadline",
+  "On timeout, check agent status once", "not establish completion or authorize redispatch",
+]);
 contains(codexSkillPath, [
   "## Session recovery registration", "hooks/codavio-recovery.mjs\" activate", "hooks/codavio-recovery.mjs\" deactivate",
   "CODEX_SESSION_ID", "CODEX_THREAD_ID", "from the active project checkout", "on ordinary user",

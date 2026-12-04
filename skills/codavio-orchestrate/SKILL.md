@@ -118,6 +118,12 @@ Record approval of the presented plan revision in the work item before dispatch.
 require recorded approval of the current plan before dispatching any dependent implementation.
 Project the relevant approved steps, constraints, and checks into each builder assignment.
 
+After dispatch, do only independent work until the harness returns a worker update. Use the
+harness's native wait or completion notification. When yielding to a notification, keep recovery
+active and retain the pending worker's identity in the current handoff or delivery ledger. Match
+returned evidence to that assignment before continuing. A launch receipt, an idle notification
+without delivery evidence, or a wait timeout leaves the assignment pending.
+
 Prefer one builder. Parallel builders need independent designs, exact disjoint owned paths, and
 no shared lockfiles, migrations, generated outputs, global formatters, or repository-wide side
 effects. Wait for the group, then assign one sequential builder integration-verification task
