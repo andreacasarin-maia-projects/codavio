@@ -11,6 +11,9 @@
 - For bugs, reproduce the failure and add regression coverage in an existing suitable suite.
   Otherwise use the strongest available check and state its limits. Never introduce a test framework
   solely for one change. For behavior-preserving refactors, check before and after.
+- For rejection tests, keep unrelated preconditions valid and assert the intended diagnostic so
+  another failure cannot satisfy the test. When repairing a rejection path, confirm the regression
+  test fails with the faulty behavior and passes with the correction.
 - Report each command or manual procedure, its actual result (including exit status for commands),
   the acceptance criterion it exercises, and remaining gaps. Separate execution from inspection.
 - Repeat checks when changes, failures, or new evidence invalidate their results; broaden them only
