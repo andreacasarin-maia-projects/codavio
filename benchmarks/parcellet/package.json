@@ -3,10 +3,8 @@
     "promptfoo": "0.126.0"
   },
   "scripts": {
-    "login": "node native.mjs --login",
-    "preflight": "node native.mjs --check",
-    "benchmark": "node native.mjs",
-    "grade": "node grade.mjs",
-    "replay:controls": "node preflight.mjs"
+    "login": "node setup.mjs --login",
+    "preflight": "node setup.mjs --check",
+    "benchmark": "promptfoo eval"
   }
 }

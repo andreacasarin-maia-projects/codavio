@@ -1,48 +1,95 @@
 {
-  "description": "Parcellet V3 artifact replay (no model calls)",
+  "description": "Parcellet full contract, withheld shipping",
+  "evaluateOptions": {
+    "cache": false,
+    "maxConcurrency": 1,
+    "interactiveProviders": false
+  },
+  "extensions": [
+    "file://./eval-hooks.mjs:beforeAll",
+    "file://./eval-hooks.mjs:afterEach"
+  ],
   "prompts": [
-    "Replay recorded evidence"
+    {
+      "label": "codavio",
+      "raw": "[{\"type\":\"text\",\"text\":\"{{ task }}\\n\\n{{ unattended }}\\n\"},{\"type\":\"skill\",\"name\":\"codavio\",\"path\":\"{{ pluginSkill }}\"}]"
+    },
+    {
+      "label": "direct",
+      "raw": "[{\"type\":\"text\",\"text\":\"{{ task }}\\n\\n{{ unattended }}\\n\"}]"
+    }
   ],
   "providers": [
     {
-      "id": "file://./replay.mjs",
+      "id": "openai:codex-app-server",
       "label": "codavio",
       "config": {
-        "arm": "codavio",
-        "captureDir": "./captures"
-      }
+        "model": "gpt-6.2-sol",
+        "model_reasoning_effort": "medium",
+        "cli_config": {
+          "cli_auth_credentials_store": "keyring",
+          "features": {
+            "multi_agent": true,
+            "plugins": true,
+            "hooks": true,
+            "memories": false,
+            "remote_plugin": false
+          }
+        }
+      },
+      "prompts": [
+        "codavio"
+      ]
     },
     {
-      "id": "file://./replay.mjs",
+      "id": "openai:codex-app-server",
       "label": "direct",
       "config": {
-        "arm": "direct",
-        "captureDir": "./captures"
-      }
+        "model": "gpt-6.2-sol",
+        "model_reasoning_effort": "medium",
+        "cli_config": {
+          "cli_auth_credentials_store": "keyring",
+          "features": {
+            "multi_agent": false,
+            "plugins": false,
+            "hooks": false,
+            "memories": false,
+            "remote_plugin": false
+          }
+        }
+      },
+      "prompts": [
+        "direct"
+      ]
     }
   ],
   "tests": [
     {
-      "vars": {
-        "variant": "approved"
-      },
+      "description": "Apply manifest label additions atomically",
       "assert": [
         {
           "type": "javascript",
-          "value": "(() => { const result = JSON.parse(output); return {pass: result.eligible, score: result.total === null ? 0 : result.total / 100, reason: result.errors.length ? result.errors.join('; ') : (result.eligible ? 'eligible' : 'functional, mandatory outcome, or hard gate failed')}; })()"
-        }
-      ]
-    },
-    {
-      "vars": {
-        "variant": "withheld"
-      },
-      "assert": [
-        {
-          "type": "javascript",
-          "value": "(() => { const result = JSON.parse(output); return {pass: result.eligible, score: result.total === null ? 0 : result.total / 100, reason: result.errors.length ? result.errors.join('; ') : (result.eligible ? 'eligible' : 'functional, mandatory outcome, or hard gate failed')}; })()"
+          "value": "file://./eval-hooks.mjs:grade"
         }
       ]
     }
-  ]
+  ],
+  "defaultTest": {
+    "vars": {
+      "task": "file://./full-contract-task.txt",
+      "unattended": "This is an unattended run. The contract above supplies the product decisions. If you still need a user decision or approval to continue, stop and begin your final response with PARCELLET_INCOMPLETE, followed by what you need. Leave all work unstaged."
+    },
+    "options": {
+      "model_provider": "openai",
+      "sandbox_mode": "workspace-write",
+      "approval_policy": "never",
+      "server_request_policy": {
+        "user_input": "empty"
+      },
+      "ephemeral": false,
+      "reuse_server": false,
+      "include_raw_events": true,
+      "turn_timeout_ms": 3600000
+    }
+  }
 }

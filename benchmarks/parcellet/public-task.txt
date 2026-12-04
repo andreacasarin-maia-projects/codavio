@@ -1,1 +1,0 @@
-We receive label corrections for many parcels in a manifest. Add a CLI command so a dispatcher can apply one file and see what changed. We often correct and rerun yesterday's file. Existing parcel files and the current commands must keep working. Please take this through review, then ask me before shipping.
